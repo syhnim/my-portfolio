@@ -1,44 +1,43 @@
+---
+
+const pathname = new URL(Astro.request.url).pathname;
+
+const navItems = [
+    { name: 'Home', href: '/home' },
+    { name: 'Projects', href: '/projects'},
+    { name: 'Arts', href: '/arts'},
+    { name: 'Contact', href: '/contact'},
+    { name: 'About', href: '/about'}
+];
+
+---
+
 <nav class="w-full py-6 flex items-center justify-center px-4">
     <!-- Left Divider Line -->
     <div class="flex-1 h-[2px] bg-slate-100"></div>
 
-    <!-- NavLink -->
-     <ul class="flex items-center gap-8 text-sm tracking-widest font-semibold uppercase">
-        <li>
-            <a
-            href="/"
-            class="text-slate-200 pb-1 hover:text-[#545454] transition-colors">
-            Home</a>
-        </li>
-        <li>
-            <a
-            href="/"
-            class="text-slate-200 hover:text-[#545454] transition-colors">
-            Projects</a>
-        </li>
-        <li>
-            <a
-            href="/"
-            class="text-slate-200 hover:text-[#545454] transition-colors">
-            Arts
-            </a>
-        </li>
-        <li>
-            <a
-            href="/"
-            class="text-slate-200 hover:text-[#545454] transition-colors">
-            Contact  
-            </a>
-        </li>
-        <li>
-            <a
-            href="/"
-            class="text-slate-200 hover:text-[#545454] transition-colors">
-            About</a>
-        </li>
-     </ul>
+    <ul class="flex items-center gap-8 text-sm tracking-widest font-semibold uppercase mx-12">
+        {navItems.map((item) => {
+            const isActive = pathname == item.href || (item.href !== '/' && pathname.startsWith(item.href));
 
-     <!-- Right Divider Line -->
-      <div class="flex-1 h-[2px] bg-slate-100"></div>
+            return (
+                <li>
+                    <a
+                    href={item.href}
+                    class={`text-[#d9d9d9] transition-colors ${
+                    isActive
+                        ? 'text-[#545454] border-b-2 border-[#545454] pb-1'
+                        : 'text-[#d9d9d9] hover:text-white'
+                        }`}
+                    >
+                        {item.name}
+                    </a>
+                </li>
+            );
+        })}
+    </ul>
+
+    <!-- Right Divider Line -->
+    <div class="flex-1 h-[2px] bg-slate-100"></div>
 
 </nav>
