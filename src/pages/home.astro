@@ -5,14 +5,26 @@ import Navigation from "../layouts/Navigation.astro"
 
 <MainLayout>
     <Navigation></Navigation>
-    <div class="w-full py-12 px-8 flex items-center justify-between min-h-[250px]">
-        <div class="w-full md:w-2/3 lg:w-3/4">
-            <h1 class="text-[#a6a6a6] text-xl">Hi! I am Syakirah Hanim.</h1>
-            <h1 class="text-[#ffffff] text-4xl md:text-6xl font-extrabold loading-tight tracking-tight">
+    <div class="w-full py-12 lg:px-40 flex flex-col md:flex-row items-center justify-between min-h-[300px] gap-8">
+        <div class="w-full md:w-2/3 lg:w-3/4 space-y-4">
+            <h3 class="text-[#a6a6a6] text-2xl font-medium">Hi! I am Syakirah Hanim.</h3>
+            <h1 class="text-[#ffffff] text-6xl md:text-7xl font-extrabold loading-tight tracking-tight">
                 Love to <br class="hidden sm:inline" />
                 explore new <br class="hidden sm:inline" />
                 things
             </h1>
+            <br class="hidden sm:inline"/>
+            <p class="text-[#ffffff] text-base md:text-lg leading-relaxed max-w-xl">
+                I am a passionate explorer of new technologies in IT, driven by my curiosity and thirst for knowledge.
+                With a determined mindset, I approach tasks and projects with dedication, ensuring they are completed
+                efficiently and effectively.
+            </p>
+        </div>
+        <div class="w-full md:w-1/3 lg:w-1/4 flex justify-center md:justify-end">
+            <img
+                src="/"
+                alt="My Photo"
+                class="max-h-72 object-contain"/>
         </div>
     </div>
 </MainLayout>
