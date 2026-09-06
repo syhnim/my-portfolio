@@ -11,7 +11,7 @@ import Navigation from "../layouts/Navigation.astro"
             <h1 class="text-[#ffffff] text-6xl md:text-7xl font-extrabold loading-tight tracking-tight">
                 Love to <br class="hidden sm:inline" />
                 explore new <br class="hidden sm:inline" />
-                things
+                adventures
             </h1>
             <br class="hidden sm:inline"/>
             <p class="text-[#ffffff] text-base md:text-lg leading-relaxed max-w-xl">
@@ -25,6 +25,44 @@ import Navigation from "../layouts/Navigation.astro"
                 src="..\public\Me.jpg"
                 alt="My Photo"
                 class="h-full w-full object-cover rounded-xl"/>
+        </div>
+    </div>
+
+    <br class="hidden sm:inline" />
+    <div class="w-16 md:w-100 h-[0.5px] bg-white mx-auto rouded-full"></div>
+
+    <div class="w-full py-12 px-8 lg:px-40 flex flex-col md:flex-row items-center gap-8">
+        <h1 class="text-[#ffffff] text-5xl md:text-5xl font-bold text-center w-full">My Academic Journey</h1>
+    </div>
+
+    <div class="w-full pb-12 px-8 lg:px-40 flex flex-col md:flex-row gap-12 justify-center items-start">
+        <div class="w-full md:w-1/2 flex flex-col items-center text-center">
+            <div class="h-32 w-full flex items-center justify-center mb-6">
+                <img
+                    src="..\public\utem.png"
+                    alt="UTeM"            
+                    class="max-h-full max-x-xs object-contain rounded-xl"
+                />
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-white text-xl font-bold">Bachelor Degree</h3>
+                <p class="text-[#ffffff] text-sm max-w-sm">
+                    Bachelor of Computer Science (Artificial Intelligence) with Honours
+                </p>
+            </div>
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col items-center text-center">
+            <div class="h-32 w-full flex items-center justify-center mb-6">
+                <img
+                    src="..\public\kmk.png"
+                    alt="KMK" 
+                    class="h-32 rounded-xl object-cover justify-center"
+                />
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-white text-xl font-bold">Matriculation</h3>
+                <p class="text-[#ffffff] text-sm max-w-sm"> Science Stream (Module 2)</p>
+            </div>
         </div>
     </div>
 </MainLayout>
