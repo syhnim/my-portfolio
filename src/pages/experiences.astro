@@ -1,0 +1,54 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navigation from '../layouts/Navigation.astro';
+
+const fullTimeRoles = [
+    { area: 'Software & Web Development',
+      hook: 'Building responsive and user-friendly websites using modern web technologies.',
+      stories: [
+        'Developed few websites by using framework such as Astro, Next.js, C#, FastAPI and Laravel through AI-assisted development.',
+        'Designed and implemented database design for fully optimized performance.',
+        'Performed ETL for database migration, which focus from NonSQL to SQL by using Python.',
+        'Implemented RESTful APIs for seamless integration with front-end applications.',
+        'Implemented CI/CD pipelines for automated testing and deployment, ensuring faster and more reliable software releases.',
+        'Performed Corrective and Preventive Maintenance (CAPA) to address software issues and improve system performance.',
+        'Responded to help desk tickets and provided technical support to end-users, resolving issues in a timely manner.',
+        'Created and maintained technical documentation.',
+      ]
+    },
+    { area: 'Infrastructure & Cloud Computing',
+      hook: 'Managing and optimizing infrastructure for scalability and performance.',
+      stories: [
+        'Performed VMs installation by using Linux OS.',
+        'Increase the server security by updating the server and applying security patches.',
+        'Performed server monitoring and troubleshooting to ensure optimal performance and availability.',
+        'Managed and optimized infrastructure for scalability and performance.',
+        'Contributing in writing technical documentation such as Preventive Maintenance (PM), Corrective Maintenance (CM), User Acceptance Testing (UAT), and Factory Acceptance Testing (FAT).',
+      ]
+    }
+]
+
+const others = [
+    {
+        area: 'Training',
+        hook: 'Performed teaching and training to enhance the skills and knowledge for kids and adults.',
+        stories: [
+            'Conducted training sessions on various topics, including AI and Arduino.',
+            'Developed training materials and resources to support learning objectives.',
+            'Provided guidance and support to learners, answering questions and addressing concerns.',
+        ]
+    },
+    {
+        area: 'Retail & Customer Service',
+        hook: 'Providing excellent customer service and support to ensure customer satisfaction.',
+        stories: [
+            'Handled front-of-house counter operations, processing cashier transactions and assisting customers smoothly during daily shifts.',
+            'Planned and organized stock systematically to prevent shortages and keep restocking fast.'
+        ]
+    }
+]
+---
+
+<MainLayout>
+    <Navigation></Navigation>
+</MainLayout>
