@@ -54,10 +54,10 @@ const personalCaptures = [
                 My Creative Works
             </h1>
 
-        <div class="mt-6 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
+        <div class="mt-6 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3 select-none" oncontextmenu="return false;">
             {commercialEdits.map((edit) => (
                 <div class="bg-[#1a1a1a] rounded-lg overflow-hidden shadow-lg">
-                    <img src={edit.source} alt={edit.note} class="w-full h-auto" />
+                    <img src={edit.source} alt={edit.note} draggable="false" class="w-full h-auto" />
                     <div class="p-4">
                         <h2 class="text-[#ffffff] text-xl font-semibold">{edit.title}</h2>
                         <p class="text-[#a6a6a6] text-base mt-2">{edit.note}</p>
@@ -71,10 +71,10 @@ const personalCaptures = [
             <h1 class="text-[#ffffff] text-6xl md:text-7xl font-bold loading-tight tracking-tight mb-8">
                 Personal Captures
             </h1>
-            <div class="mt-6 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
+            <div class="mt-6 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3 select-none" oncontextmenu="return false;">
                 {personalCaptures.map((capture) => (
                     <div class="bg-[#1a1a1a] rounded-lg overflow-hidden shadow-lg">
-                        <img src={capture.source} alt={capture.note} class="w-full h-auto" />
+                        <img src={capture.source} alt={capture.note} draggable="false" class="w-full h-auto" />
                         <div class="p-4">
                             <h2 class="text-[#ffffff] text-xl font-semibold">{capture.title}</h2>
                             <p class="text-[#a6a6a6] text-base mt-2">{capture.note}</p>
