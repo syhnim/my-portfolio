@@ -20,7 +20,7 @@ function getArtImage(source: string): ImageMetadata {
   return asset;
 }
 
-const commercialEdits = [
+const Edits = [
         {
             source: '../assets/arts/promo.png',
             title: 'Promo Pie & Coffee',
@@ -60,6 +60,61 @@ const personalCaptures = [
             title: 'Panda LENTERA Putrajaya 2025',
             note: 'Captured a giant panda display at LENTERA Putrajaya 2025.',
         },
+        {
+            source: '../assets/arts/Bunga Floria 2024.jpg',
+            title: 'Chicken Dung Flower',
+            note: 'Brightness and contrast were adjusted to achieve a balanced exposure.'
+        },
+        {
+            source: '../assets/arts/KTM Bangi.jpg',
+            title: 'KTM Train',
+            note: 'Edited for a cinematic look and feel.'
+        },
+        {
+            source: '../assets/arts/KTM KL.jpg',
+            title: 'KTM Platform',
+            note: 'Edited for a cinematic look and feel.'
+        },
+        {
+            source: '../assets/arts/KTM KL 1.jpg',
+            title: 'KTM Platform',
+            note: 'Edited for a cinematic look and feel.'
+        },
+        {
+            source: '../assets/arts/masjid cina 1.jpg',
+            title: 'Masjid Cina Melaka',
+            note: 'Retouched to bring out a soft, airy atmosphere.'
+        },
+        {
+            source: '../assets/arts/masjid cina.jpg',
+            title: 'Masjid Cina Melaka',
+            note: 'Retouched to bring out a soft, airy atmosphere.'
+        },
+        {
+            source: '../assets/arts/paddy.jpg',
+            title: 'Paddy',
+            note: 'Retouched for vivid colors and crisp natural textures across the paddy field.'
+        },
+        {
+            source: '../assets/arts/Pantai Puteri.jpg',
+            title: 'Melaka',
+            note: 'Shot to capture the natural flow and movement of the flags in a gust of wind.'
+        },
+        {
+            source: '../assets/arts/sunflower.jpg',
+            title: 'Sunflower',
+            note: 'Enhanced to highlight the vibrant yellows and fine details of the sunflower.'
+        },
+        {
+            source: '../assets/arts/Taman Botani.jpg',
+            title: 'Taman Botani Putrajaya',
+            note: 'Darkened the exposure and boosted contrast to guide the eye down the path of the bridge.'
+        },
+        {
+            source: '../assets/arts/tamarind square.jpg',
+            title: 'Tamarind Square',
+            note: 'Captured the quiet atmosphere of a soft evening, with understated clouds and birds flying across the frame.'
+        },
     ]
 ---
 
@@ -69,34 +124,9 @@ const personalCaptures = [
     <main class="mx-auto max-w-6xl px-4 py-12">
         <section class="mb-12">
             <h1 class="animate-gallery-in text-[#ffffff] text-6xl md:text-7xl font-bold loading-tight tracking-tight mb-8">
-                My Creative Works
-            </h1>
-
-            <div class="mt-6 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3 select-none" oncontextmenu="return false;">
-                {commercialEdits.map((edit, index) => (
-                    <div
-                        style={`animation-delay: ${index * 60}ms`}
-                        class="animate-gallery-in group bg-[#1a1a1a] rounded-lg overflow-hidden shadow-lg transition-shadow duration-300 ease-out hover:shadow-xl hover:shadow-[#8496eb]/10"
-                    >
-                        <Image
-                            src={getArtImage(edit.source)}
-                            alt={edit.note}
-                            draggable="false"
-                            class="w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.03] pointer-events-none"
-                        />
-                        <div class="p-4">
-                            <h2 class="text-[#ffffff] text-xl font-semibold transition-colors duration-200 group-hover:text-[#8496eb]">{edit.title}</h2>
-                            <p class="text-[#a6a6a6] text-base mt-2">{edit.note}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </section>
-
-        <section>
-            <h1 class="text-[#ffffff] text-6xl md:text-7xl font-bold loading-tight tracking-tight mb-8 motion-safe:animate-[fadeInUp_0.5s_ease-out_both]">
                 Personal Captures
             </h1>
+
             <div class="mt-6 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3 select-none" oncontextmenu="return false;">
                 {personalCaptures.map((capture, index) => (
                     <div
@@ -116,6 +146,32 @@ const personalCaptures = [
                     </div>
                 ))}
             </div>
+        </section>
+
+        <section>
+            <h1 class="text-[#ffffff] text-6xl md:text-7xl font-bold loading-tight tracking-tight mb-8 motion-safe:animate-[fadeInUp_0.5s_ease-out_both]">
+                My Creative Works
+            </h1>
+            <div class="mt-6 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3 select-none" oncontextmenu="return false;">
+                {Edits.map((edit, index) => (
+                    <div
+                        style={`animation-delay: ${index * 60}ms`}
+                        class="animate-gallery-in group bg-[#1a1a1a] rounded-lg overflow-hidden shadow-lg transition-shadow duration-300 ease-out hover:shadow-xl hover:shadow-[#8496eb]/10"
+                    >
+                        <Image
+                            src={getArtImage(edit.source)}
+                            alt={edit.note}
+                            draggable="false"
+                            class="w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.03] pointer-events-none"
+                        />
+                        <div class="p-4">
+                            <h2 class="text-[#ffffff] text-xl font-semibold transition-colors duration-200 group-hover:text-[#8496eb]">{edit.title}</h2>
+                            <p class="text-[#a6a6a6] text-base mt-2">{edit.note}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+            
         </section>
     </main>
     
