@@ -1,20 +1,38 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import Navigation from '../layouts/Navigation.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const artAssets = import.meta.glob<{ default: ImageMetadata}>(
+    '../assets/arts/*.{jpg,jpeg,png,gif,webp,avif}',
+    { eager: true }
+);
+
+function getArtImage(source: string): ImageMetadata {
+  const assetKey = source.replace('../public/', '../assets/');
+  const asset = artAssets[assetKey]?.default;
+
+  if (!asset) {
+    throw new Error(`Missing image asset for "${source}" (expected at ${assetKey})`);
+  }
+
+  return asset;
+}
 
 const commercialEdits = [
         {
-            source: '../public/arts/promo.png',
+            source: '../assets/arts/promo.png',
             title: 'Promo Pie & Coffee',
             note: 'This promo was created for Pie & Coffee, a local coffee shop. It was designed to showcase their new menu items and attract more customers to their store.',
         },
         {
-            source: '../public/arts/Salam.png',
+            source: '../assets/arts/Salam.png',
             title: 'Salam Israk & Mikraj',
             note: 'This artwork represents the Islamic holiday of Israk and Mikraj, symbolizing the night journey and ascension of Prophet Muhammad (PBUH).',
         },
         {
-            source: '../public/arts/Best Seller.png',
+            source: '../assets/arts/Best Seller.png',
             title: 'Promo Fluffy Cinnamon Roll',
             note: 'This promo was created for the Fluffy Cinnamon Roll, a popular item at this cafe. It was designed to highlight the deliciousness of this treat and drive sales.',
         },
@@ -23,22 +41,22 @@ const commercialEdits = [
 
 const personalCaptures = [
         {
-            source: '../public/arts/dino1.jpeg',
+            source: '../assets/arts/dino1.jpeg',
             title: 'LENTERA Putrajaya 2025',
             note: 'This photo was taken during the LENTERA Putrajaya 2025 event, capturing the vibrant lights and atmosphere of the festival.',
         },
         {
-            source: '../public/arts/light.jpeg',
+            source: '../assets/arts/light.jpeg',
             title: 'LENTERA Putrajaya 2025',
             note: 'Warm light inside a glass bottle, captured at LENTERA Putrajaya 2025.',
         },
         {
-            source: '../public/arts/light1.jpeg',
+            source: '../assets/arts/light1.jpeg',
             title: 'LENTERA Putrajaya 2025',
             note: 'Warm light inside a glass bottle, captured at LENTERA Putrajaya 2025.',
         },
         {
-            source: '../public/arts/panda.jpeg',
+            source: '../assets/arts/panda.jpeg',
             title: 'Panda LENTERA Putrajaya 2025',
             note: 'Captured a giant panda display at LENTERA Putrajaya 2025.',
         },
@@ -57,7 +75,7 @@ const personalCaptures = [
         <div class="mt-6 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3 select-none" oncontextmenu="return false;">
             {commercialEdits.map((edit) => (
                 <div class="bg-[#1a1a1a] rounded-lg overflow-hidden shadow-lg">
-                    <img src={edit.source} alt={edit.note} draggable="false" class="w-full h-auto" />
+                    <Image src={getArtImage(edit.source)} alt={edit.note} draggable="false" class="w-full h-auto" />
                     <div class="p-4">
                         <h2 class="text-[#ffffff] text-xl font-semibold">{edit.title}</h2>
                         <p class="text-[#a6a6a6] text-base mt-2">{edit.note}</p>
@@ -74,7 +92,7 @@ const personalCaptures = [
             <div class="mt-6 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3 select-none" oncontextmenu="return false;">
                 {personalCaptures.map((capture) => (
                     <div class="bg-[#1a1a1a] rounded-lg overflow-hidden shadow-lg">
-                        <img src={capture.source} alt={capture.note} draggable="false" class="w-full h-auto" />
+                        <Image src={getArtImage(capture.source)} alt={capture.note} draggable="false" class="w-full h-auto" />
                         <div class="p-4">
                             <h2 class="text-[#ffffff] text-xl font-semibold">{capture.title}</h2>
                             <p class="text-[#a6a6a6] text-base mt-2">{capture.note}</p>
