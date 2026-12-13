@@ -11,7 +11,7 @@ const fullTimeRoles = [
         'Performed ETL for database migration, which focus from NonSQL to SQL by using Python.',
         'Implemented RESTful APIs for seamless integration with front-end applications.',
         'Implemented CI/CD pipelines for automated testing and deployment, ensuring faster and more reliable software releases.',
-        'Performed Corrective and Preventive Maintenance (CAPA) to address software issues and improve system performance.',
+        'Performed Corrective Maintenance (CM) and Preventive Maintenance (PM) to address software issues and improve system performance.',
         'Responded to help desk tickets and provided technical support to end-users, resolving issues in a timely manner.',
         'Created and maintained technical documentation.',
       ]
@@ -47,8 +47,138 @@ const others = [
         ]
     }
 ]
+
+const education = [
+    {
+        area: 'Bachelor of Computer Science (Artificial Intelligence) with Honours',
+        hook: 'Universiti Teknikal Malaysia Melaka (UTeM)',
+        stories: [
+            'Graduated with a strong foundation in AI principles and practices.',
+            'Gained hands-on experience in developing AI models and systems.',
+            'Participated in various projects and research initiatives, enhancing problem-solving and critical thinking skills.',
+        ]
+    },
+]
 ---
 
 <MainLayout>
-    <Navigation></Navigation>
+  <Navigation />
+
+  <main class="mx-auto max-w-3xl px-6 py-16 sm:py-20 text-neutral-200">
+    <!-- Hero Header -->
+    <header class="mb-20 space-y-4">
+      <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold leading-tight tracking-tight text-white">
+        My Experiences
+      </h1>
+      <p class="text-lg sm:text-xl font-normal text-[#a6a6a6] max-w-2xl leading-relaxed">
+        A summary of my academic background, focus areas, and hands-on builds across systems, teaching, and creative work.
+      </p>
+    </header>
+
+    <!-- Section 1: Education -->
+    <section class="mb-20">
+      <div class="mb-10 border-b border-white/10 pb-5">
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          Education
+        </h2>
+        <p class="mt-2 text-base text-[#a6a6a6]">
+          Academic foundation and core areas of specialization.
+        </p>
+      </div>
+
+      <div class="space-y-12 border-l border-white/15 pl-6 sm:pl-8">
+        {education.map((item) => (
+          <article class="group relative">
+            <span class="absolute -left-[29px] sm:-left-[37px] top-2 h-2.5 w-2.5 rounded-full bg-[#8496eb] ring-4 ring-neutral-950 transition-transform duration-200 group-hover:scale-125" />
+
+            <h3 class="text-xl font-semibold tracking-tight text-[#8496eb]">
+              {item.area}
+            </h3>
+
+            <p class="mt-2 text-sm sm:text-base font-medium text-neutral-200 leading-relaxed">
+              {item.hook}
+            </p>
+
+            <ul class="mt-3 list-disc space-y-2 pl-4 text-sm leading-relaxed text-[#a6a6a6] marker:text-neutral-600">
+              {item.stories.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section 2: Experiences -->
+    <section>
+      <div class="mb-12 border-b border-white/10 pb-5">
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          Experiences
+        </h2>
+        <p class="mt-2 text-base text-[#a6a6a6]">
+          Domains I have worked in, framed around problems solved and systems built.
+        </p>
+      </div>
+
+      <!-- Full-Time Focus Areas -->
+      <div class="mb-16">
+        <h3 class="mb-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#8496eb]" />
+          Full-Time Focus Areas
+        </h3>
+
+        <div class="space-y-12 border-l border-white/15 pl-6 sm:pl-8">
+          {fullTimeRoles.map((item) => (
+            <article class="group relative">
+              <span class="absolute -left-[29px] sm:-left-[37px] top-2 h-2.5 w-2.5 rounded-full bg-[#8496eb] ring-4 ring-neutral-950 transition-transform duration-200 group-hover:scale-125" />
+
+              <h4 class="text-xl font-semibold tracking-tight text-[#8496eb]">
+                {item.area}
+              </h4>
+
+              <p class="mt-2 text-sm sm:text-base font-medium text-neutral-200 leading-relaxed">
+                {item.hook}
+              </p>
+
+              <ul class="mt-3 list-disc space-y-2 pl-4 text-sm leading-relaxed text-[#a6a6a6] marker:text-neutral-600">
+                {item.stories.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Part-Time & Other Focus Areas -->
+      <div>
+        <h3 class="mb-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-neutral-500" />
+          Part-Time &amp; Past Ventures
+        </h3>
+
+        <div class="space-y-12 border-l border-white/15 pl-6 sm:pl-8">
+          {others.map((item) => (
+            <article class="group relative">
+              <span class="absolute -left-[29px] sm:-left-[37px] top-2 h-2.5 w-2.5 rounded-full bg-neutral-500 ring-4 ring-neutral-950 transition-colors duration-200 group-hover:bg-[#8496eb]" />
+
+              <h4 class="text-xl font-semibold tracking-tight text-[#8496eb]">
+                {item.area}
+              </h4>
+
+              <p class="mt-2 text-sm sm:text-base font-medium text-neutral-200 leading-relaxed">
+                {item.hook}
+              </p>
+
+              <ul class="mt-3 list-disc space-y-2 pl-4 text-sm leading-relaxed text-[#a6a6a6] marker:text-neutral-600">
+                {item.stories.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
 </MainLayout>
