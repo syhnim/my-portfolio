@@ -74,10 +74,10 @@ const personalCaptures = [
 
         <div class="mt-6 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3 select-none" oncontextmenu="return false;">
             {commercialEdits.map((edit) => (
-                <div class="bg-[#1a1a1a] rounded-lg overflow-hidden shadow-lg">
-                    <Image src={getArtImage(edit.source)} alt={edit.note} draggable="false" class="w-full h-auto" />
+                <div class="group bg-[#1a1a1a] rounded-lg overflow-hidden shadow-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-[#8496eb]/10">
+                    <Image src={getArtImage(edit.source)} alt={edit.note} draggable="false" class="w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.03] pointer-events-none" />
                     <div class="p-4">
-                        <h2 class="text-[#ffffff] text-xl font-semibold">{edit.title}</h2>
+                        <h2 class="text-[#ffffff] text-xl font-semibold transition-colors duration-200 group-hover:text-[#8496eb]">{edit.title}</h2>
                         <p class="text-[#a6a6a6] text-base mt-2">{edit.note}</p>
                     </div>
                 </div>
@@ -91,10 +91,10 @@ const personalCaptures = [
             </h1>
             <div class="mt-6 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3 select-none" oncontextmenu="return false;">
                 {personalCaptures.map((capture) => (
-                    <div class="bg-[#1a1a1a] rounded-lg overflow-hidden shadow-lg">
-                        <Image src={getArtImage(capture.source)} alt={capture.note} draggable="false" class="w-full h-auto" />
+                    <div class="group bg-[#1a1a1a] rounded-lg overflow-hidden shadow-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-[#8496eb]/10">
+                        <Image src={getArtImage(capture.source)} alt={capture.note} draggable="false" class="w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.03] pointer-events-none" />
                         <div class="p-4">
-                            <h2 class="text-[#ffffff] text-xl font-semibold">{capture.title}</h2>
+                            <h2 class="text-[#ffffff] text-xl font-semibold transition-colors duration-200 group-hover:text-[#8496eb]">{capture.title}</h2>
                             <p class="text-[#a6a6a6] text-base mt-2">{capture.note}</p>
                         </div>
                     </div>
@@ -104,3 +104,20 @@ const personalCaptures = [
     </main>
     
 </MainLayout>
+
+<style>
+  @keyframes galleryFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-gallery-in {
+    animation: galleryFadeIn 0.55s ease-out both;
+  }
+</style>
