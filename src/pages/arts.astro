@@ -22,17 +22,17 @@ function getArtImage(source: string): ImageMetadata {
 
 const Edits = [
         {
-            source: '../assets/arts/promo.png',
+            source: '../assets/arts/promo.jpg',
             title: 'Promo Pie & Coffee',
             note: 'This promo was created for Pie & Coffee, a local coffee shop. It was designed to showcase their new menu items and attract more customers to their store.',
         },
         {
-            source: '../assets/arts/Salam.png',
+            source: '../assets/arts/Salam.jpg',
             title: 'Salam Israk & Mikraj',
             note: 'This artwork represents the Islamic holiday of Israk and Mikraj, symbolizing the night journey and ascension of Prophet Muhammad (PBUH).',
         },
         {
-            source: '../assets/arts/Best Seller.png',
+            source: '../assets/arts/Best Seller.jpg',
             title: 'Promo Fluffy Cinnamon Roll',
             note: 'This promo was created for the Fluffy Cinnamon Roll, a popular item at this cafe. It was designed to highlight the deliciousness of this treat and drive sales.',
         },
@@ -41,22 +41,22 @@ const Edits = [
 
 const personalCaptures = [
         {
-            source: '../assets/arts/dino1.jpeg',
+            source: '../assets/arts/dino1.jpg',
             title: 'LENTERA Putrajaya 2025',
             note: 'This photo was taken during the LENTERA Putrajaya 2025 event, capturing the vibrant lights and atmosphere of the festival.',
         },
         {
-            source: '../assets/arts/light.jpeg',
+            source: '../assets/arts/light.jpg',
             title: 'LENTERA Putrajaya 2025',
             note: 'Warm light inside a glass bottle, captured at LENTERA Putrajaya 2025.',
         },
         {
-            source: '../assets/arts/light1.jpeg',
+            source: '../assets/arts/light1.jpg',
             title: 'LENTERA Putrajaya 2025',
             note: 'Warm light inside a glass bottle, captured at LENTERA Putrajaya 2025.',
         },
         {
-            source: '../assets/arts/panda.jpeg',
+            source: '../assets/arts/panda.jpg',
             title: 'Panda LENTERA Putrajaya 2025',
             note: 'Captured a giant panda display at LENTERA Putrajaya 2025.',
         },
@@ -118,7 +118,7 @@ const personalCaptures = [
     ]
 ---
 
-<MainLayout>
+<MainLayout noImageIndex={true}>
     <Navigation></Navigation>
     
     <main class="mx-auto max-w-6xl px-4 py-12">
