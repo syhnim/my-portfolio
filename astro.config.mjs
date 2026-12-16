@@ -11,5 +11,8 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [icon()]
+  integrations: [icon()],
+  site: 'https://syahanimz.github.io',
+  base: '/my-portfolio',
 });
+
