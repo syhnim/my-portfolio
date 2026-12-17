@@ -4,10 +4,10 @@ const pathname = new URL(Astro.request.url).pathname;
 const base = import.meta.env.BASE_URL;
 
 const navItems = [
-  { name: 'Home', href: `${base}/home/` },
-  { name: 'Experiences', href: `${base}/experiences/` },
-  { name: 'Arts', href: `${base}/arts/` },
-  { name: 'Contact', href: `${base}/contact/` },
+  { name: 'Home', href: `${base}home/` },
+  { name: 'Experiences', href: `${base}experiences/` },
+  { name: 'Arts', href: `${base}arts/` },
+  { name: 'Contact', href: `${base}contact/` },
 ];
 
 const normalizePath = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : '/');
