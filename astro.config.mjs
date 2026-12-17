@@ -12,7 +12,6 @@ export default defineConfig({
   },
 
   integrations: [icon()],
-  site: 'https://syahanimz.github.io',
-  base: '/my-portfolio',
+
 });
 
