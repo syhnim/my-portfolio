@@ -12,6 +12,7 @@ export default defineConfig({
   },
 
   integrations: [icon()],
-
+  site: 'https:syhnim.github.io',
+  base: '/my-portfolio/home',
 });
 
